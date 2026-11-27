@@ -1,0 +1,310 @@
+{
+  "info": {
+    "currency": "$",
+    "address": "Unit 1/248 Welshpool Rd, Welshpool",
+    "phone": "0458 394 064",
+    "email": "",
+    "hours": "Mon–Fri 4PM–12AM\nSat–Sun 11AM–11PM",
+    "services": "Dine in · Takeaway · Delivery · BYO welcome",
+    "orderOn": "Uber Eats · DoorDash · Menulog",
+    "note": "All prices include GST · Please tell us about any allergies"
+  },
+  "dishes": [
+    {
+      "id": "d1",
+      "name": "Steam Momo",
+      "nepali": "मःम",
+      "category": "Signature Momo",
+      "price": 16,
+      "variants": [],
+      "available": true,
+      "tint": "#6a4a14",
+      "image": "/dishes/steam-momo-hd.jpg",
+      "desc": "The classic, steamed in bamboo. Hand-folded dumplings with tomato-timur achar — chicken or pork.",
+      "group": "Momo"
+    },
+    {
+      "id": "d2",
+      "name": "Jhol Momo",
+      "nepali": "झोल मःम",
+      "category": "Signature Momo",
+      "price": 18,
+      "variants": [],
+      "available": true,
+      "tint": "#7a2a14",
+      "image": "/dishes/jhol-momo-hd.jpg",
+      "desc": "Momo in a warm, spiced broth. Hand-folded dumplings with tomato-timur achar — chicken or pork.",
+      "group": "Momo"
+    },
+    {
+      "id": "d3",
+      "name": "Fried Momo",
+      "nepali": "तारेको मःम",
+      "category": "Signature Momo",
+      "price": 18,
+      "variants": [],
+      "available": true,
+      "tint": "#5e3a12",
+      "image": "/dishes/fried-momo-hd.jpg",
+      "desc": "Fried until golden and crisp. Hand-folded dumplings with tomato-timur achar — chicken or pork.",
+      "group": "Momo"
+    },
+    {
+      "id": "d4",
+      "name": "Kothey Momo",
+      "nepali": "कोठे मःम",
+      "category": "Signature Momo",
+      "price": 18,
+      "variants": [],
+      "available": true,
+      "tint": "#6a4a14",
+      "image": "/dishes/kothey-momo-hd.jpg",
+      "desc": "Pan-fried with a crisp base. Hand-folded dumplings with tomato-timur achar — chicken or pork.",
+      "group": "Momo"
+    },
+    {
+      "id": "d5",
+      "name": "Chilli Momo",
+      "nepali": "चिली मःम",
+      "category": "Signature Momo",
+      "price": 18,
+      "variants": [],
+      "available": true,
+      "tint": "#701a22",
+      "image": "/dishes/chilli-momo.jpg",
+      "desc": "Wok-tossed in a chilli sauce. Hand-folded dumplings with tomato-timur achar — chicken or pork.",
+      "group": "Momo"
+    },
+    {
+      "id": "d6",
+      "name": "Momo Platter",
+      "nepali": "मःम",
+      "category": "Signature Momo",
+      "price": 32,
+      "variants": [],
+      "available": true,
+      "tint": "#4d3a10",
+      "image": "/dishes/momo-platter-hd.jpg",
+      "desc": "A momo platter to share. For the whole table.",
+      "group": "Momo"
+    },
+    {
+      "id": "d7",
+      "name": "Chowmein",
+      "nepali": "चाउमिन",
+      "category": "Wok & Street",
+      "price": 15,
+      "variants": [
+        {
+          "label": "Veg",
+          "price": 15
+        },
+        {
+          "label": "Chicken",
+          "price": 17
+        },
+        {
+          "label": "Pork",
+          "price": 18
+        }
+      ],
+      "available": true,
+      "tint": "#5a2a18",
+      "image": "/dishes/chowmein-hd.jpg",
+      "desc": "Stir-fried noodles with red capsicum, cabbage and spring onion. Veg option available."
+    },
+    {
+      "id": "d8",
+      "name": "Keema Noodles",
+      "nepali": "",
+      "category": "Wok & Street",
+      "price": 22,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 22
+        },
+        {
+          "label": "Pork",
+          "price": 22
+        }
+      ],
+      "available": true,
+      "tint": "#4a2a1a",
+      "image": "/dishes/keema-noodles-hd.jpg",
+      "desc": "Wok-tossed noodles with spiced mince, bok choy and dried chilli."
+    },
+    {
+      "id": "d9",
+      "name": "Kathi Roll",
+      "nepali": "काठी रोल",
+      "category": "Wok & Street",
+      "price": 18,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 18
+        }
+      ],
+      "available": true,
+      "tint": "#6a4a14",
+      "image": "/dishes/kathi-roll-hd.jpg",
+      "desc": "Soft paratha rolled around spiced meat, onion and house chutney."
+    },
+    {
+      "id": "d10",
+      "name": "Fried Rice",
+      "nepali": "फ्राइड राइस",
+      "category": "Wok & Street",
+      "price": 16,
+      "variants": [
+        {
+          "label": "Veg",
+          "price": 16
+        },
+        {
+          "label": "Chicken",
+          "price": 17.5
+        },
+        {
+          "label": "Pork",
+          "price": 19.5
+        }
+      ],
+      "available": true,
+      "tint": "#4d3a10",
+      "image": "/dishes/fried-rice-hd.jpg",
+      "desc": "Wok-fried rice with peas, carrot, beans and fresh coriander. Veg option available."
+    },
+    {
+      "id": "d11",
+      "name": "Choila Taco",
+      "nepali": "छोयला टाको",
+      "category": "Fusion",
+      "price": 22,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 22
+        },
+        {
+          "label": "Pork",
+          "price": 25
+        }
+      ],
+      "available": true,
+      "tint": "#701a22",
+      "image": "/dishes/choila-taco-hd.jpg",
+      "desc": "Chargrilled choila on a soft tortilla with capsicum, cabbage and coriander. 2 pcs."
+    },
+    {
+      "id": "d12",
+      "name": "Rice with Goat Curry",
+      "nepali": "",
+      "category": "Plates",
+      "price": 25,
+      "variants": [],
+      "available": true,
+      "tint": "#5e3a12",
+      "image": "/dishes/goat-curry-hd.jpg",
+      "desc": "Goat curry served with rice."
+    },
+    {
+      "id": "d13",
+      "name": "Chicken Chilly",
+      "nepali": "",
+      "category": "Plates",
+      "price": 18,
+      "variants": [],
+      "available": true,
+      "tint": "#701a22",
+      "image": "/dishes/chicken-chilly-hd.jpg",
+      "desc": "Wok-tossed chicken with capsicum, onion and chilli."
+    },
+    {
+      "id": "d14",
+      "name": "Choila",
+      "nepali": "छोयला",
+      "category": "Plates",
+      "price": 18,
+      "variants": [],
+      "available": true,
+      "tint": "#5e3a12",
+      "image": "/dishes/choila-hd.jpg",
+      "desc": "Newari-style spiced grilled meat."
+    }
+  ],
+  "lists": [
+    {
+      "title": "Sides",
+      "items": [
+        {
+          "name": "Samosa (2 pcs)",
+          "price": 8
+        },
+        {
+          "name": "Chips",
+          "price": 9
+        },
+        {
+          "name": "Chips Chilly",
+          "price": 15
+        },
+        {
+          "name": "Sausage (2 pcs)",
+          "price": 15
+        },
+        {
+          "name": "Papad",
+          "price": 5
+        },
+        {
+          "name": "Plain Rice",
+          "price": 5
+        }
+      ]
+    },
+    {
+      "title": "Drinks",
+      "items": [
+        {
+          "name": "Lassi, Plain",
+          "price": 7
+        },
+        {
+          "name": "Lassi, Banana",
+          "price": 9
+        },
+        {
+          "name": "Water",
+          "price": 3
+        }
+      ]
+    },
+    {
+      "title": "Extras",
+      "items": [
+        {
+          "name": "Extra Sauce",
+          "price": 1
+        },
+        {
+          "name": "Chilli Hot Sauce",
+          "price": 1.5
+        },
+        {
+          "name": "Container",
+          "price": 0.5
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "Momo": {
+      "nepali": "मःम",
+      "desc": "Hand-folded dumplings with tomato-timur achar — chicken or pork. Choose your style: steamed, in jhol, fried, kothey or chilli.",
+      "tint": "#6a4a14",
+      "image": "/dishes/steam-momo-hd.jpg"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+demo-dist/
+server.log
+.playwright-mcp/
+# runtime data that must not be published
+data/messages.json
+public/uploads/*
+!public/uploads/.gitkeep
+.env

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chautari · Nepali Fusion Kitchen</title>
+<meta name="description" content="Chautari — Nepali Fusion Kitchen. A Place to Gather. A Taste to Remember.">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#3a2318; --bg2:#2a1710; --gold:#f2b632; --gold2:#c98b1a; --cream:#f6ead8; --muted:#c9b69a;
+  --tint:#5a2a18; --plate:min(40vh,72vw); --R:calc(var(--plate)*1.15);
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --display:'Cormorant Garamond',Georgia,serif; --ui:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}.about,.contact,.extras{scroll-margin-top:0}
+body{background:var(--bg2);color:var(--cream);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 4vw;
+  background:linear-gradient(#1c0f0acc,transparent);transition:transform .5s var(--ease)}
+header.hide{transform:translateY(-100%)}
+nav{display:flex;gap:2.2rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+nav.r{justify-content:flex-end}
+nav a{position:relative;padding:.4rem 0;opacity:.85;transition:.3s}
+nav a:hover,nav a.on{opacity:1;color:var(--gold)}
+.mark{height:58px;display:block}
+
+/* hero */
+.hero{height:380vh;position:relative;background:#3a2316}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center;background:#3a2316}
+.pin{height:100vh;height:100svh}
+/* square video: as large as possible while the whole logo stays inside the screen; edges feather only where the screen is bigger than the square */
+.pin video{--s:min(108vh,185vw);--s:min(108svh,185vw);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);transform:translate(-50%,-49%);display:block;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.pin .frame,.pin .tag,.pin .scroll{z-index:2}
+.tag{position:absolute;left:0;right:0;bottom:5vh;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s var(--ease);pointer-events:none}
+.tag.on{opacity:1;transform:none;pointer-events:auto}
+.frame{position:absolute;inset:3.5vh 2.5vw;border:1px solid #c9a24d55;pointer-events:none}
+.frame::before,.frame::after{content:"";position:absolute;width:34px;height:34px;border:2px solid #c9a24d}
+.frame::before{top:-6px;left:-6px;border-right:0;border-bottom:0}.frame::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.tag p{font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,3vw,2.1rem);color:var(--cream)}
+.cta{display:inline-block;margin-top:1.4rem;padding:.95rem 2.4rem;border:1px solid var(--gold);color:var(--gold);letter-spacing:.24em;font-size:.72rem;text-transform:uppercase;transition:.35s}
+.cta:hover{background:var(--gold);color:#2a1710}
+.hero .scroll{position:absolute;bottom:5vh;left:50%;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* menu carousel */
+.menu{height:100vh;min-height:640px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-top:96px;background:radial-gradient(ellipse at 50% 100%,var(--tint) 0%,#1d110c 65%,#140b07 100%);transition:background .9s}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:0 5vw;margin-bottom:1.2rem}
+.chip{padding:.35rem .95rem;border:1px solid #f2b63244;border-radius:99px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:.3s}
+.chip:hover{color:var(--gold)}.chip.on{background:var(--gold);color:#2a1710;border-color:var(--gold)}
+.info{max-width:640px;min-height:15.5rem;padding:0 6vw;transition:opacity .35s,transform .35s var(--ease)}
+.info.swap{opacity:0;transform:translateY(10px)}
+.info h2{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1;letter-spacing:.01em}
+.info .ne{font-family:'Noto Serif Devanagari',var(--display);color:var(--gold);font-size:1.15rem;margin-top:.5rem;min-height:1.4em}
+.info .price{display:inline-block;margin:.7rem 0 .6rem;color:var(--gold);font-weight:500;letter-spacing:.14em;font-size:.95rem}
+.info .price b{font-weight:500;color:var(--muted);font-size:.72rem;margin-right:.35rem}.info .price i{font-style:normal;margin:0 .7rem;color:#f2b63266}
+.info .desc{color:var(--muted);line-height:1.65;font-size:1rem}
+.stage{flex:1;width:100%;position:relative;min-height:0}
+.dial{position:absolute;left:50%;top:calc(100% - var(--plate)*.32 + var(--R));width:0;height:0}
+.plate{position:absolute;left:calc(var(--plate)/-2);top:calc(var(--plate)/-2);width:var(--plate);height:var(--plate);border-radius:50%;
+  transition:transform 1s var(--ease),opacity .8s;will-change:transform}
+.plate .disc{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px #000a,0 0 0 clamp(6px,1.2vh,12px) #1a0f0b,0 0 0 clamp(7px,1.3vh,14px) #c9a24d55;
+  background:radial-gradient(circle at 35% 30%,#3d2a20,#16100c 70%);display:grid;place-items:center}
+.plate.on img.food{animation:spin 60s linear infinite}
+.plate img.food{width:100%;height:100%;object-fit:cover}
+.plate img.ph{width:46%;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#f6ead899;transition:transform 1s var(--ease),opacity .8s}
+.arrow{position:absolute;top:auto;bottom:calc(var(--plate)*.32 - 23px);z-index:3;width:46px;height:46px;border:1px solid #f2b63266;border-radius:50%;display:grid;place-items:center;color:var(--gold);transition:.3s;background:#0004}
+.arrow:hover{background:var(--gold);color:#2a1710}
+.menu{touch-action:pan-y;cursor:grab}.menu.grabbing{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.menu button,.menu a{cursor:pointer}
+.dial.drag .plate,.dial.drag .lbl{transition:none}
+.plate img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+.arrow.l{left:3vw}.arrow.r{right:3vw}
+.count{position:absolute;bottom:2.2vh;left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.3em;color:#f6ead88a;z-index:3}
+
+.more{margin-top:1rem;padding:.6rem 1.5rem;border:1px solid var(--gold);color:var(--gold);letter-spacing:.2em;font-size:.68rem;text-transform:uppercase;transition:.3s}
+.more:hover{background:var(--gold);color:#2a1710}
+dialog{border:1px solid #c9a24d66;background:#241410;color:var(--cream);width:min(1000px,94vw);max-height:90vh;padding:2.2rem;margin:auto;overflow:auto}
+dialog{scrollbar-color:#c9a24d #241410}
+dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+dialog .x{position:absolute;top:.6rem;right:1rem;font-size:2rem;color:var(--gold);line-height:1}
+.dh{text-align:center;margin-bottom:1.6rem;position:static;background:none;display:block;padding:0}
+.dh h2{font-family:var(--display);font-size:clamp(2rem,5vw,3.2rem);color:var(--gold)}
+.dh .ne,.sgrid .ne{font-family:'Noto Serif Devanagari',var(--display);color:var(--muted);margin-top:.2rem}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.sgrid article{background:#00000030;border:1px solid #c9a24d33;padding:1.2rem;text-align:center}
+.sgrid img{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #1a0f0b,0 0 0 6px #c9a24d55}
+.sgrid img.ph{object-fit:contain;padding:34px;background:#16100c;opacity:.6}
+.sgrid h3{font-family:var(--display);font-size:1.5rem;margin-top:1rem}
+.sgrid .price{color:var(--gold);letter-spacing:.12em;font-size:.85rem;margin:.5rem 0}
+.sgrid .price b{font-weight:500;color:var(--muted);font-size:.68rem;margin-right:.3rem}.sgrid .price i{font-style:normal;margin:0 .5rem;color:#f2b63266}
+.sgrid p{color:var(--muted);font-size:.9rem;line-height:1.55}
+/* sides / drinks / extras */
+.extras{background:#1d110c;padding:12vh 6vw 8vh}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3rem;max-width:960px;margin:auto}
+.lists h4{font-family:var(--display);font-size:1.6rem;color:var(--gold);font-weight:600;padding-bottom:.6rem;border-bottom:1px solid var(--line,#c9a24d55);margin-bottom:.4rem}
+.lists div div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid #c9a24d22;color:var(--cream)}
+.lists div div span:last-child{color:var(--gold)}
+.gst{text-align:center;margin-top:3rem;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+/* about */
+.about{padding:16vh 6vw;background:var(--bg);text-align:center;position:relative}
+.about h3,.contact h3{font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);color:var(--gold);font-weight:600}
+.about p{max-width:640px;margin:1.4rem auto 0;line-height:1.8;color:var(--muted);font-size:1.05rem}
+.rule{width:min(360px,60vw);height:1px;margin:2rem auto 0;background:linear-gradient(90deg,transparent,#c9a24d,transparent)}
+
+/* contact */
+.contact{padding:14vh 6vw;background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:6vw;max-width:1200px;margin:auto}
+.contact dl{margin-top:2rem;display:grid;gap:1.3rem}
+.contact dt{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.contact dd{margin-top:.3rem;color:var(--cream);line-height:1.55;white-space:pre-line}
+form{display:grid;gap:1rem;align-content:start;padding:2rem;background:#00000030;border:1px solid #c9a24d33}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+input,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #c9a24d66;color:var(--cream);padding:.8rem 0;font:inherit;outline:0;transition:.3s}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:100px;resize:vertical}
+::placeholder{color:#c9b69a99;letter-spacing:.08em}
+form button{justify-self:start;padding:.85rem 2.2rem;border:1px solid var(--gold);color:var(--gold);letter-spacing:.22em;font-size:.7rem;text-transform:uppercase;transition:.35s}
+form button:hover{background:var(--gold);color:#2a1710}
+#fmsg{font-size:.85rem;color:var(--gold);min-height:1.2em}
+
+/* closing */
+.closing{height:80vh;min-height:420px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:#1a0d08}
+.closing::before,.closing::after{content:"";position:absolute;inset:-30%;background:
+  radial-gradient(circle at 30% 60%,#f2b63255,transparent 32%),radial-gradient(circle at 72% 45%,#c9531a66,transparent 36%),radial-gradient(circle at 50% 90%,#f2b63233,transparent 40%);
+  filter:blur(28px);animation:ember 14s ease-in-out infinite alternate}
+.closing::after{animation-duration:19s;animation-direction:alternate-reverse;opacity:.7}
+@keyframes ember{to{transform:translate(6%,-5%) scale(1.15) rotate(6deg)}}
+.closing h2{position:relative;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(2rem,6vw,4.4rem);line-height:1.15;padding:0 6vw}
+.closing h2 span{display:block;color:var(--gold)}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:2rem 4vw;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);background:#120a06}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  header{grid-template-columns:auto 1fr;gap:1rem}.mark{order:-1;height:44px}nav{gap:1rem;font-size:.62rem}nav.l{display:none}
+  .contact{grid-template-columns:1fr}.arrow{bottom:2.5vh;width:40px;height:40px}.arrow.l{left:4vw}.arrow.r{right:4vw}.mo{display:inline!important}
+  form .two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <nav class="l"><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a></nav>
+  <a href="#home" aria-label="Chautari home"><img class="mark" src="/logo.png" alt="Chautari banyan tree emblem"></a>
+  <nav class="r"><a href="#menu" class="mo" style="display:none">Menu</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero" id="home" aria-label="Chautari — Nepali Fusion Kitchen">
+  <div class="pin">
+    <div class="frame"></div>
+    <video id="intro" src="/intro.mp4" poster="/hero-logo.png" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="tag" id="tag"><a class="cta" href="#menu">Explore the Menu</a></div>
+    <span class="scroll" id="hint"></span>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-label="Menu">
+  <div class="chips" id="chips"></div>
+  <div class="info" id="info"><h2 id="dName"></h2><div class="ne" id="dNe" lang="ne"></div><span class="price" id="dPrice"></span><p class="desc" id="dDesc"></p><button class="more" id="more" hidden></button></div>
+  <div class="stage">
+    <button class="arrow l" id="prev" aria-label="Previous dish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow r" id="next" aria-label="Next dish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="dial" id="dial"></div>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+<dialog id="styles" aria-labelledby="stylesTitle">
+  <button class="x" id="stylesClose" aria-label="Close">×</button>
+  <div class="dh"><h2 id="stylesTitle"></h2><div class="ne" id="stylesNe" lang="ne"></div></div>
+  <div class="sgrid" id="stylesGrid"></div>
+</dialog>
+
+<section class="extras"><div class="lists rv" id="lists"></div><p class="gst" id="note"></p></section>
+
+<section class="about" id="about">
+  <div class="rv">
+    <h3>Under the Banyan</h3>
+    <div class="rule"></div>
+    <p>A <em>chautari</em> is the stone resting place built beneath a banyan tree in Nepali villages — where travellers pause, neighbours talk, and strangers become company. Our kitchen carries that spirit: the flavours of the hills, reimagined with a fusion hand, served to be shared.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="rv">
+    <h3>Come, sit with us</h3>
+    <dl id="infoList"></dl>
+    <a class="cta" id="phoneLink" hidden style="margin-top:2rem"></a>
+  </div>
+  <form class="rv" id="form">
+    <div class="two"><input name="name" placeholder="FULL NAME" required maxlength="100" aria-label="Full name"><input name="phone" placeholder="PHONE" maxlength="40" aria-label="Phone"></div>
+    <input name="email" type="email" placeholder="EMAIL ADDRESS" maxlength="100" aria-label="Email">
+    <textarea name="message" placeholder="MESSAGE" required maxlength="2000" aria-label="Message"></textarea>
+    <button>Send Message</button><div id="fmsg" role="status"></div>
+  </form>
+</section>
+
+<section class="closing">
+  <h2 class="rv">A Place to Gather.<span>A Taste to Remember.</span></h2>
+</section>
+<footer><span>© <span id="yr"></span> Chautari · Nepali Fusion Kitchen</span><span>Nepali Fusion Kitchen</span></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const STEP = 30;
+let all = [], list = [], active = 0, cat = 'All', info = {};
+
+const plateEl = d => {
+  const el = document.createElement('div'); el.className = 'plate';
+  const disc = document.createElement('div'); disc.className = 'disc';
+  const img = document.createElement('img');
+  if (d.image) { img.className = 'food'; img.src = d.image; img.alt = d.name; }
+  else { img.className = 'ph'; img.src = '/logo.png'; img.alt = ''; }
+  disc.append(img); el.append(disc); return el;
+};
+const wrap = (d, n) => { if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
+
+function build() {
+  const dial = $('#dial'); dial.replaceChildren();
+  list.forEach(d => {
+    const p = plateEl(d), l = document.createElement('div');
+    l.className = 'lbl'; l.textContent = d.name;
+    p._l = l; d._el = p; dial.append(p, l);
+  });
+  layout(); text(false);
+}
+// off = fractional drag offset in cards (0 when idle); every plate's position is derived from (active + off)
+function layout(off = 0) {
+  const n = list.length;
+  list.forEach((d, i) => {
+    const k = wrap(i - active - off, n), ak = Math.abs(k), th = k * STEP;
+    d._el.style.transform = `rotate(${th}deg) translateY(calc(var(--R) * -1)) rotate(${-th}deg) scale(${1 - .48 * Math.min(ak, 1)})`;
+    d._el.style.opacity = ak <= 1 ? 1 - .5 * ak : ak <= 2 ? .5 : Math.max(0, .5 - .5 * (ak - 2));
+    d._el.classList.toggle('on', ak < .5);
+    d._el._l.style.transform = `rotate(${th}deg) translateY(calc((var(--R) + var(--plate) * .74) * -1)) translate(-50%,-50%)`;
+    d._el._l.style.opacity = ak < .3 ? 0 : ak <= 2 ? Math.min(1, (ak - .3) / .5) : Math.max(0, 1 - (ak - 2));
+  });
+  $('#count').textContent = n ? `${String(active + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}` : '';
+}
+function text(anim = true) {
+  const d = list[active], box = $('#info');
+  const set = () => {
+    $('#dName').textContent = d ? d.name : 'Menu coming soon';
+    $('#dNe').textContent = d ? d.nepali || '' : '';
+    priceInto($('#dPrice'), d);
+    $('#dDesc').textContent = d ? d.desc : '';
+    $('#more').hidden = !(d && d.isGroup);
+    if (d && d.isGroup) $('#more').textContent = `See all ${d.items.length} styles →`;
+    if (d) $('#menu').style.setProperty('--tint', d.tint || '#5a2a18');
+    box.classList.remove('swap');
+  };
+  if (anim) { box.classList.add('swap'); setTimeout(set, 280); } else set();
+}
+const money = n => (info.currency || '$') + Number(n).toFixed(2).replace(/\.00$/, '');
+function priceInto(el, d) {
+  el.replaceChildren();
+  if (!d) return;
+  if (d.isGroup) return void (el.textContent = 'From ' + money(unit(d.items.reduce((a, b) => unit(a) <= unit(b) ? a : b))));
+  const vs = d.variants && d.variants.length > 1 ? d.variants : null;
+  if (!vs) return void (el.textContent = (d.variants?.[0] ? d.variants[0].label.toUpperCase() + ' ' : '') + money(d.variants?.[0]?.price ?? d.price));
+  vs.forEach((v, i) => { if (i) { const s = document.createElement('i'); s.textContent = '·'; el.append(s); }
+    const b = document.createElement('b'); b.textContent = v.label.toUpperCase(); el.append(b, money(v.price)); });
+}
+function lists(ls) {
+  const box = $('#lists'); box.replaceChildren();
+  (ls || []).forEach(l => {
+    const col = document.createElement('div'), h = document.createElement('h4'); h.textContent = l.title; col.append(h);
+    l.items.forEach(it => { const r = document.createElement('div'), n = document.createElement('span'), p = document.createElement('span');
+      n.textContent = it.name; p.textContent = money(it.price); r.append(n, p); col.append(r); });
+    box.append(col);
+  });
+}
+function go(dir) { if (!list.length) return; active = (active + dir + list.length) % list.length; layout(); text(); }
+function chips() {
+  const cats = ['All', ...new Set(all.map(d => d.category).filter(Boolean))];
+  const c = $('#chips'); c.replaceChildren();
+  if (cats.length < 3) return;
+  cats.forEach(name => {
+    const b = document.createElement('button'); b.className = 'chip' + (name === cat ? ' on' : ''); b.textContent = name;
+    b.onclick = () => { cat = name; active = 0; list = all.filter(d => cat === 'All' || d.category === cat); chips(); build(); };
+    c.append(b);
+  });
+}
+function contact() {
+  const rows = [['Visit', info.address], ['Call', info.phone], ['Email', info.email], ['Hours', info.hours], ['Dining', info.services], ['Order on', info.orderOn]].filter(r => r[1]);
+  const ph = $('#phoneLink'); if (info.phone) { ph.href = 'tel:' + info.phone.replace(/\s/g, ''); ph.textContent = 'Call ' + info.phone; ph.hidden = false; }
+  $('#note').textContent = info.note || '';
+  const dl = $('#infoList'); dl.replaceChildren();
+  rows.forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); });
+}
+
+// Dishes sharing a `group` (e.g. all momo styles) collapse into ONE carousel card; "See all styles" lists them.
+function cards(ds, groups = {}) {
+  const out = [], seen = {};
+  ds.filter(d => d.available !== false).forEach(d => {
+    if (!d.group) return void out.push(d);
+    let g = seen[d.group];
+    if (!g) { const mt = groups[d.group] || {};
+      g = seen[d.group] = { isGroup: true, id: 'g_' + d.group, name: d.group, nepali: mt.nepali || '', desc: mt.desc || d.desc,
+        tint: mt.tint || d.tint, image: mt.image || d.image, category: d.category, items: [] };
+      out.push(g); }
+    g.items.push(d);
+  });
+  return out;
+}
+const unit = d => (d.variants && d.variants.length ? Math.min(...d.variants.map(v => v.price)) : Number(d.price));
+function openStyles(g) {
+  const dlg = $('#styles'), grid = $('#stylesGrid'); grid.replaceChildren();
+  $('#stylesTitle').textContent = g.name; $('#stylesNe').textContent = g.nepali || '';
+  g.items.forEach(d => {
+    const c = document.createElement('article'), im = document.createElement('img'), h = document.createElement('h3'),
+      ne = document.createElement('div'), pr = document.createElement('div'), ds = document.createElement('p');
+    im.src = d.image || '/logo.png'; im.alt = d.image ? d.name : ''; if (!d.image) im.className = 'ph';
+    h.textContent = d.name; ne.className = 'ne'; ne.textContent = d.nepali || ''; ne.lang = 'ne';
+    pr.className = 'price'; priceInto(pr, d); ds.textContent = d.desc;
+    c.append(im, h, ne, pr, ds); grid.append(c);
+  });
+  dlg.showModal();
+}
+$('#stylesClose').onclick = () => $('#styles').close();
+$('#styles').addEventListener('click', e => { if (e.target.id === 'styles') e.target.close(); });
+$('#more').onclick = () => { const d = list[active]; if (d && d.isGroup) openStyles(d); };
+
+fetch('/api/menu').then(r => r.json()).then(m => {
+  all = cards(m.dishes || [], m.groups); list = all; info = m.info || {};
+  chips(); build(); contact(); lists(m.lists);
+});
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+// Drag / swipe: plates follow the finger or cursor live, then snap to the nearest dish (a quick flick moves one dish).
+(() => {
+  const st = $('#menu'), dial = $('#dial');
+  let down = null, dragging = false, off = 0, hist = [];
+  const stepPx = () => (dial.querySelector('.plate')?.offsetWidth || 300) * .58; // horizontal px between neighbouring plates
+  st.addEventListener('pointerdown', e => {
+    if (e.button > 0 || e.target.closest('button,a,dialog') || list.length < 2) return;
+    down = { x: e.clientX, y: e.clientY, id: e.pointerId }; hist = [[performance.now(), e.clientX]]; off = 0;
+  });
+  st.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x;
+    if (!dragging) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - down.y)) return; // not a horizontal drag yet (let vertical scroll win)
+      dragging = true; st.setPointerCapture(e.pointerId); dial.classList.add('drag'); st.classList.add('grabbing');
+    }
+    hist.push([performance.now(), e.clientX]); if (hist.length > 6) hist.shift();
+    off = -dx / stepPx(); layout(off);
+  });
+  const end = e => {
+    if (!down || e.pointerId !== down.id) return;
+    if (dragging) {
+      const [t0, x0] = hist[0], [t1, x1] = hist[hist.length - 1], v = (x1 - x0) / Math.max(1, t1 - t0); // px/ms
+      let steps = Math.round(off);
+      if (Math.abs(v) > .5 && Math.abs(off) > .08) steps = off > 0 ? Math.max(1, steps) : Math.min(-1, steps); // flick
+      dial.classList.remove('drag'); st.classList.remove('grabbing');
+      active = ((active + steps) % list.length + list.length) % list.length;
+      layout(); text(); // layout() with off=0 animates from the dragged position to the snapped one
+    }
+    down = null; dragging = false; off = 0;
+  };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  // trackpad two-finger horizontal scroll
+  let cool = 0;
+  st.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 25 && performance.now() > cool) { cool = performance.now() + 650; go(e.deltaX > 0 ? 1 : -1); e.preventDefault(); }
+  }, { passive: false });
+})();
+
+// scroll-scrubbed intro: scroll progress through the pinned hero drives video time (eased)
+(() => {
+  const v = $('#intro'), hero = $('#home'), tag = $('#tag'), hint = $('#hint');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let target = 0, cur = 0;
+  const prog = () => Math.min(1, Math.max(0, scrollY / (hero.offsetHeight - innerHeight) / .8)); // finishes at 80% of the pin
+  const tick = () => {
+    target = reduce ? 1 : prog();
+    cur += (target - cur) * .14;
+    if (v.duration && Math.abs(v.currentTime - cur * v.duration) > .01) v.currentTime = cur * v.duration;
+    tag.classList.toggle('on', cur > .93);
+    hint.style.opacity = cur < .05 ? 1 : 0;
+    requestAnimationFrame(tick);
+  };
+  v.addEventListener('loadedmetadata', () => { v.currentTime = 0; });
+  v.load(); requestAnimationFrame(tick);
+})();
+
+// header hide on scroll down, reveal on scroll
+let ly = 0; addEventListener('scroll', () => { const y = scrollY; $('#hd').classList.toggle('hide', y > ly && y > 200); ly = y; }, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+$('#yr').textContent = new Date().getFullYear();
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(e.target))) });
+  const demo = r.status === 404 || r.status === 405; // static demo hosting has no /api/contact
+  $('#fmsg').textContent = r.ok ? 'Thank you — we will be in touch soon.' : demo ? 'Demo site — messages are not sent here.' : 'Something went wrong. Please try again.';
+  if (r.ok || demo) e.target.reset();
+};
+</script>
+</body>
+</html>

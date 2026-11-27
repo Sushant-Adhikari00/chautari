@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chautari Admin</title>
+<style>
+:root{--bg:#2a1710;--card:#3a2318;--gold:#f2b632;--cream:#f6ead8;--muted:#c9b69a;--line:#c9a24d44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.5 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;font-weight:600;color:var(--gold);margin:0}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:.5rem 1rem;border-radius:4px}
+button:hover{background:var(--gold);color:#2a1710}
+button.danger{border-color:#d9534f;color:#d9534f}button.danger:hover{background:#d9534f;color:#fff}
+input,textarea,select{width:100%;background:#00000040;border:1px solid var(--line);color:var(--cream);padding:.5rem .6rem;border-radius:4px}
+input[type=checkbox]{width:auto}input[type=color]{padding:0;height:36px}
+label{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.wrap{max-width:1000px;margin:0 auto;padding:1.5rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.8rem 1.5rem}
+.bar h1{flex:1;font-size:1.4rem}
+.tabs{display:flex;gap:.5rem;margin:1rem 0}
+.tabs button.on{background:var(--gold);color:#2a1710}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:1rem;display:grid;grid-template-columns:120px 1fr;gap:1rem}
+.dish.off{opacity:.55}
+.thumb{width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:#00000040 center/cover;display:grid;place-items:center;color:var(--muted);font-size:.7rem;text-align:center}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr 80px;gap:.7rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;align-items:center}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:.8rem;white-space:pre-wrap}
+.msg small{color:var(--muted)}
+#login{max-width:340px;margin:20vh auto;padding:2rem;background:var(--card);border:1px solid var(--line);border-radius:8px;text-align:center}
+#login input{margin:1rem 0}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a1710;padding:.6rem 1.2rem;border-radius:4px;opacity:0;transition:.3s;pointer-events:none}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:700px){.dish{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <h1>Chautari Admin</h1>
+  <input id="pw" type="password" placeholder="Password" aria-label="Password" autofocus>
+  <button id="go">Sign in</button>
+  <p id="lerr" style="color:#d9534f;min-height:1.4em"></p>
+</div>
+
+<div id="app" hidden>
+  <div class="bar"><h1>Chautari Admin</h1><a href="/" target="_blank" style="color:var(--muted)">View site ↗</a><button id="save">Save changes</button></div>
+  <div class="wrap">
+    <div class="tabs"><button data-t="dishes" class="on">Dishes &amp; prices</button><button data-t="lists">Sides, drinks &amp; extras</button><button data-t="info">Contact info</button><button data-t="msgs">Messages</button></div>
+
+    <section id="t-dishes">
+      <div class="row" style="margin:0 0 1rem"><button id="add">+ Add dish</button><span style="color:var(--muted)">Changes go live after “Save changes”. Hidden dishes stay in the admin but not on the site.</span></div>
+      <div id="groups"></div>
+      <div id="dishes"></div>
+    </section>
+
+    <section id="t-info" hidden>
+      <div style="max-width:520px;display:grid;gap:1rem">
+        <div><label>Address</label><textarea id="i-address" rows="2"></textarea></div>
+        <div><label>Phone</label><input id="i-phone"></div>
+        <div><label>Email</label><input id="i-email"></div>
+        <div><label>Opening hours</label><textarea id="i-hours" rows="2"></textarea></div>
+        <div><label>Dining options</label><input id="i-services"></div>
+        <div><label>Order on (delivery apps)</label><input id="i-orderOn"></div>
+        <div><label>Footer note (GST / allergies)</label><input id="i-note"></div>
+        <div><label>Currency symbol</label><input id="i-currency" style="width:80px"></div>
+      </div>
+    </section>
+
+    <section id="t-lists" hidden>
+      <p style="color:var(--muted)">One item per line: <code>Name | price</code></p>
+      <div id="lists" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem"></div>
+    </section>
+
+    <section id="t-msgs" hidden><div id="msgs"></div></section>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let menu = { dishes: [], info: {} };
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 2200); };
+const api = (u, o = {}) => fetch(u, { ...o, headers: { 'Content-Type': 'application/json' }, body: o.body && JSON.stringify(o.body) });
+
+async function boot() {
+  const me = await (await api('/api/me')).json();
+  $('#login').hidden = me.admin; $('#app').hidden = !me.admin;
+  if (!me.admin) return;
+  menu = await (await api('/api/menu')).json(); menu.info ||= {};
+  render(); fillInfo(); loadMsgs();
+}
+$('#go').onclick = async () => {
+  const r = await api('/api/login', { method: 'POST', body: { password: $('#pw').value } });
+  if (r.ok) boot(); else $('#lerr').textContent = 'Wrong password';
+};
+$('#pw').onkeydown = e => e.key === 'Enter' && $('#go').click();
+
+function field(label, el) { const d = document.createElement('div'); const l = document.createElement('label'); l.textContent = label; d.append(l, el); return d; }
+function input(d, key, type = 'text') {
+  const i = document.createElement('input'); i.type = type; i.value = d[key] ?? '';
+  i.oninput = () => d[key] = type === 'number' ? Number(i.value) : i.value; return i;
+}
+function render() {
+  renderGroups();
+  const box = $('#dishes'); box.replaceChildren();
+  menu.dishes.forEach((d, idx) => {
+    const c = document.createElement('div'); c.className = 'dish' + (d.available === false ? ' off' : '');
+    const th = document.createElement('div'); th.className = 'thumb'; th.textContent = d.image ? '' : 'No photo';
+    if (d.image) th.style.backgroundImage = `url("${d.image}")`;
+    const right = document.createElement('div');
+    const g = document.createElement('div'); g.className = 'grid';
+    g.append(field('Dish name', input(d, 'name')), field('Category', input(d, 'category')), field('Price ($)', input(d, 'price', 'number')), field('Tint', input(d, 'tint', 'color')));
+    const g2 = document.createElement('div'); g2.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 2fr;gap:.7rem;margin-top:.7rem';
+    const vi = document.createElement('input'); vi.value = (d.variants || []).map(v => `${v.label} ${v.price}`).join(' | '); vi.placeholder = 'Veg 15 | Chicken 17 | Pork 18';
+    vi.oninput = () => d.variants = vi.value.split('|').map(s => /^(.*?)\s*\$?(\d+(?:\.\d+)?)$/.exec(s.trim())).filter(Boolean).map(m => ({ label: m[1].trim(), price: Number(m[2]) }));
+    const gi = input(d, 'group'); gi.placeholder = 'e.g. Momo'; gi.onchange = renderGroups;
+    g2.append(field('Nepali name', input(d, 'nepali')), field('Group (same name = one card)', gi), field('Price options (label price | label price) — leave empty for a single price', vi));
+    const desc = document.createElement('textarea'); desc.rows = 2; desc.value = d.desc || ''; desc.oninput = () => d.desc = desc.value;
+    const row = document.createElement('div'); row.className = 'row';
+    const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
+    file.onchange = async () => {
+      if (!file.files[0]) return;
+      try { d.image = await upload(file.files[0]); render(); toast('Photo uploaded — remember to Save changes'); }
+      catch (e) { if (e.message === '401') { toast('Session expired — sign in again'); setTimeout(() => location.reload(), 1200); } else toast('Upload failed — try a JPG, PNG or WebP photo'); }
+    };
+    const pick = btn('Upload photo', () => file.click());
+    const av = document.createElement('label'); av.style.cssText = 'display:flex;gap:.4rem;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--cream)';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = d.available !== false; cb.onchange = () => { d.available = cb.checked; c.classList.toggle('off', !cb.checked); };
+    av.append(cb, 'Show on site');
+    row.append(file, pick, av, btn('↑', () => move(idx, -1)), btn('↓', () => move(idx, 1)), btn('Delete', () => { if (confirm(`Delete “${d.name}”?`)) { menu.dishes.splice(idx, 1); render(); } }, 'danger'));
+    right.append(g, g2, field('Description', desc), row); c.append(th, right); box.append(c);
+  });
+}
+// Group cards (e.g. "Momo"): one carousel card whose "See all styles" lists every dish in the group
+function renderGroups() {
+  const box = $('#groups'); box.replaceChildren(); menu.groups ||= {};
+  [...new Set(menu.dishes.map(d => d.group).filter(Boolean))].forEach(name => {
+    const g = menu.groups[name] ||= {}, wrap = document.createElement('div'); wrap.className = 'dish'; wrap.style.gridTemplateColumns = '1fr';
+    const t = document.createElement('strong'); t.textContent = `Group card: ${name}`; t.style.color = 'var(--gold)';
+    const ne = document.createElement('input'); ne.value = g.nepali || ''; ne.oninput = () => g.nepali = ne.value;
+    const ds = document.createElement('textarea'); ds.rows = 2; ds.value = g.desc || ''; ds.oninput = () => g.desc = ds.value;
+    wrap.append(t, field('Nepali name', ne), field('Card description', ds)); box.append(wrap);
+  });
+}
+function btn(t, fn, cls) { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; if (cls) b.className = cls; return b; }
+function move(i, dir) { const j = i + dir; if (j < 0 || j >= menu.dishes.length) return; [menu.dishes[i], menu.dishes[j]] = [menu.dishes[j], menu.dishes[i]]; render(); }
+$('#add').onclick = () => { menu.dishes.unshift({ id: 'd' + Date.now(), name: 'New dish', category: 'Fusion', price: 0, available: true, tint: '#5a2a18', image: '', desc: '' }); render(); };
+
+// resize client-side so uploads stay small
+function upload(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(); img.onload = async () => {
+      const s = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const r = await api('/api/upload', { method: 'POST', body: { data: c.toDataURL('image/jpeg', .86) } });
+      r.ok ? ok((await r.json()).url) : no(new Error(r.status)); };
+    img.onerror = () => no(new Error('decode')); img.src = URL.createObjectURL(file);
+  });
+}
+
+const IK = ['address', 'phone', 'email', 'hours', 'services', 'orderOn', 'note', 'currency'];
+function fillLists() {
+  const box = $('#lists'); box.replaceChildren(); menu.lists ||= [];
+  menu.lists.forEach(l => {
+    const t = document.createElement('textarea'); t.rows = 9; t.value = l.items.map(i => `${i.name} | ${i.price}`).join('\n');
+    t.oninput = () => l.items = t.value.split('\n').map(s => s.split('|')).filter(p => p[0].trim() && p[1] !== undefined && !isNaN(parseFloat(p[1]))).map(p => ({ name: p[0].trim(), price: parseFloat(p[1]) }));
+    box.append(field(l.title, t));
+  });
+}
+function fillInfo() { fillLists(); IK.forEach(k => { const e = $('#i-' + k); e.value = menu.info[k] || ''; e.oninput = () => menu.info[k] = e.value; }); }
+async function loadMsgs() {
+  const list = await (await api('/api/messages')).json(), box = $('#msgs'); box.replaceChildren();
+  if (!list.length) box.textContent = 'No messages yet.';
+  list.forEach(m => { const d = document.createElement('div'); d.className = 'msg';
+    const s = document.createElement('small'); s.textContent = `${new Date(m.at).toLocaleString()} · ${m.name} · ${m.phone} · ${m.email}`;
+    d.append(s, '\n' + m.message); box.append(d); });
+}
+
+$('#save').onclick = async () => {
+  const r = await api('/api/menu', { method: 'PUT', body: menu });
+  toast(r.ok ? 'Saved — live on the site' : 'Save failed (session expired? reload)');
+};
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['dishes', 'lists', 'info', 'msgs'].forEach(t => $('#t-' + t).hidden = t !== b.dataset.t);
+});
+boot();
+</script>
+</body>
+</html>
